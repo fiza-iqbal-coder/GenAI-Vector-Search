@@ -1,0 +1,28 @@
+# Week 4: Conversational Memory and Web Interface
+
+## Project Overview
+
+This project extends the Week 3 Retrieval-Augmented Generation (RAG) pipeline by adding conversational memory and a Streamlit web interface.
+
+## Features
+
+- Document-based question answering using RAG.
+- Conversational memory for follow-up questions.
+- ChromaDB vector database for document retrieval.
+- Gemini API for answer generation.
+- Streamlit chat interface.
+
+## Technologies
+
+- Python
+- Streamlit
+- Google Gemini API
+- ChromaDB
+- Sentence Transformers
+
+## How to Run
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt

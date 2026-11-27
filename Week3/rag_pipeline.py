@@ -446,3 +446,52 @@ def main():
 
 if __name__ == "__main__":
     main()
+def rewrite_question_with_history(question, chat_history, client, model_name):
+    """
+    Convert a follow-up question into a standalone question
+    using the previous conversation.
+    """
+
+    if not chat_history:
+        return question
+
+    recent_messages = chat_history[-6:]
+
+    history_text = ""
+
+    for message in recent_messages:
+        role = message["role"]
+        content = message["content"]
+
+        history_text += f"{role}: {content}\n"
+
+    prompt = f"""
+You are a question rewriting assistant.
+
+Use the conversation history to understand the latest question.
+
+Rewrite the latest question as a complete, standalone question.
+
+Do not answer the question.
+Do not add new facts.
+Return only the rewritten question.
+
+Conversation history:
+{history_text}
+
+Latest question:
+{question}
+"""
+
+    try:
+        response = client.models.generate_content(
+            model=model_name,
+            contents=prompt
+        )
+
+        rewritten_question = (response.text or "").strip()
+
+        return rewritten_question if rewritten_question else question
+
+    except Exception:
+        return question

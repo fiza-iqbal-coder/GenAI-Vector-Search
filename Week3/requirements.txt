@@ -1,4 +1,5 @@
 chromadb
+stremlit
 sentence-transformers
 google-genai
 python-dotenv
